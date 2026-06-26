@@ -1,0 +1,11 @@
+{
+  "name": "@coverly/config-ts",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./base": "./base.json",
+    "./astro": "./astro.json",
+    "./extension": "./extension.json",
+    "./server": "./server.json"
+  }
+}
