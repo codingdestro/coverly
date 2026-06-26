@@ -1,2 +1,2 @@
-# workflow
-- Present a plan first before implementing changes, then ask for confirmation before executing. Confidence: 0.85
+# llm
+- Organize reusable AI/LLM prompt templates in a dedicated `prompts/` directory within `apps/server/src/`. Confidence: 0.70
