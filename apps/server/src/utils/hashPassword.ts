@@ -23,3 +23,7 @@ export const comparePassword = (
       .normalize() === hash
   );
 };
+
+export const generateUUID = (): string => {
+  return crypto.randomUUID();
+};

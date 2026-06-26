@@ -8,16 +8,28 @@ export const usersTable = sqliteTable("users", {
   name: text().notNull(),
   email: text().notNull().unique(),
   passwordHash: text().notNull(),
-  emailVerified: int({ mode: "boolean" }).notNull().default(false),
-  createdAt: text()
+  salt: text().notNull(),
+  // createdAt: text().notNull().default(sql.raw("current_timestamp")), //fix this
+  // updatedAt: text().notNull().default(sql.raw("current_timestamp")),
+});
+
+// ─── Sessions ─────────────────────────────────────────────────────────────────
+
+export const sessionsTable = sqliteTable("sessions", {
+  id: text().primaryKey(), // crypto.randomUUID()
+  userId: text()
     .notNull()
-    .default(sql`(current_timestamp)`),
-  updatedAt: text()
+    .references(() => usersTable.id, { onDelete: "cascade" }),
+  expiresAt: int({ mode: "timestamp_ms" }).notNull(),
+  createdAt: int({ mode: "timestamp_ms" })
     .notNull()
-    .default(sql`(current_timestamp)`),
+    .default(sql`(unixepoch('subsec') * 1000)`),
 });
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export type User = typeof usersTable.$inferSelect;
 export type NewUser = typeof usersTable.$inferInsert;
+
+export type Session = typeof sessionsTable.$inferSelect;
+export type NewSession = typeof sessionsTable.$inferInsert;
