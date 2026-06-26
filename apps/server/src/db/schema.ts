@@ -32,7 +32,6 @@ export const profilesTable = sqliteTable("profiles", {
   id: text().primaryKey(),
   userId: text()
     .notNull()
-    .unique()
     .references(() => usersTable.id, { onDelete: "cascade" }),
   phone: text(),
   location: text(),
