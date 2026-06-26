@@ -1,0 +1,28 @@
+{
+  "name": "@coverly/server",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "build": "bun build src/index.ts --outdir dist --target bun",
+    "start": "bun dist/index.js",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit",
+    "db:push": "prisma db push",
+    "db:generate": "prisma generate",
+    "db:studio": "prisma studio"
+  },
+  "dependencies": {
+    "express": "^4.19.0",
+    "@prisma/client": "^5.0.0",
+    "@coverly/schemas": "workspace:*",
+    "@coverly/types": "workspace:*",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@coverly/config-ts": "workspace:*",
+    "@types/express": "^4.17.21",
+    "prisma": "^5.0.0",
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@coverly/web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --port 3000",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "eslint src/",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "astro": "^4.0.0",
+    "@coverly/schemas": "workspace:*",
+    "@coverly/types": "workspace:*",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.5.0",
+    "@coverly/config-ts": "workspace:*",
+    "typescript": "^5.4.0"
+  }
+}

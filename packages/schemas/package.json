@@ -1,0 +1,19 @@
+{
+  "name": "@coverly/schemas",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@coverly/config-ts": "workspace:*",
+    "typescript": "^5.4.0"
+  }
+}

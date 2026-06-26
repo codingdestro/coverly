@@ -1,9 +1,16 @@
+node_modules/
+dist/
+build/
+.turbo/
+.env
+.env.local
+*.local
+
 # dependencies (bun install)
 node_modules
 
 # output
 out
-dist
 *.tgz
 
 # code coverage
